@@ -137,14 +137,21 @@
   const SPEED_M = 26;                  // px/s
   const HOLD_MS = 350;                 // przytrzymanie = zatrzymanie
   let mOff = INTRO ? -innerWidth : 0, mVel = 0, mRun = 1, pid = null, startX = 0, startY = 0, lastX = 0, lastT = 0;
-  let swiping = false, swiped = false, held = false, holdTimer = 0;
+  let swiping = false, swiped = false, held = false, holdTimer = 0, mTarget = null;
+  // aktywna karta płynnie wjeżdża na środek ekranu (widać całą grafikę)
+  function centerOn(card) {
+    const r = card.getBoundingClientRect();
+    mTarget = mOff + (r.left + r.width / 2 - innerWidth / 2);
+  }
   function mobileFrame(dt) {
     const size = setSize();
     const stop = swiping || !!active;
     mRun += ((stop ? 0 : 1) - mRun) * Math.min(1, dt * (stop ? 10 : 3));
     if (active && !swiping) mVel = 0;
     if (!swiping) { mOff += ((reduceMQ.matches ? 0 : SPEED_M) * mRun + mVel) * dt; mVel *= Math.pow(0.03, dt); }
-    if (size > 0 && mOff >= 0) mOff = mOff % size;                // ujemny tylko podczas wjazdu na ekran
+    if (!active || swiping) mTarget = null;
+    else if (mTarget != null) mOff += (mTarget - mOff) * Math.min(1, dt * 7);   // dojazd na środek ~0,5 s
+    if (size > 0 && mOff >= 0 && !active) mOff = mOff % size;     // ujemny tylko podczas wjazdu; przy aktywnej karcie bez zawijania
     list.style.transform = `translate3d(${-mOff}px, 0, 0)`;
   }
   work.addEventListener("pointerdown", (e) => {
@@ -153,7 +160,7 @@
     swiping = false; swiped = false; held = false;
     const card = e.target.closest(".card");
     clearTimeout(holdTimer);
-    if (card) holdTimer = setTimeout(() => { if (!swiping && active !== card) { held = true; setActive(card); } }, HOLD_MS);
+    if (card) holdTimer = setTimeout(() => { if (!swiping && active !== card) { held = true; setActive(card); centerOn(card); } }, HOLD_MS);
   });
   work.addEventListener("pointermove", (e) => {
     if (e.pointerId !== pid) return;
@@ -190,7 +197,7 @@
     if (!card) return;
     if (swiped) { e.preventDefault(); swiped = false; return; }        // to był swipe
     if (held) { e.preventDefault(); held = false; return; }            // przytrzymanie: tylko zatrzymanie + podpis
-    if (active !== card) { e.preventDefault(); setActive(card); }      // 1. stuknięcie: stop + podpis + animacja
+    if (active !== card) { e.preventDefault(); setActive(card); centerOn(card); }   // 1. stuknięcie: stop + środek + podpis + animacja
   });                                                                   // 2. stuknięcie w zatrzymaną kartę: link
   document.addEventListener("click", (e) => { if (isMobile() && !e.target.closest(".card")) setActive(null); });
 

@@ -1,0 +1,11 @@
+root='/home/claude/portfolio/'
+h=open(root+'index.html').read()
+h=h.replace('<link rel="stylesheet" href="/assets/css/style.css">','<style>\n'+open(root+'assets/css/style.css').read()+'</style>')
+h=h.replace('<script src="/assets/js/projects.js"></script>','<script>\n'+open(root+'assets/js/projects.js').read()+'</script>')
+h=h.replace('<script src="/assets/js/main.js"></script>','<script>\n'+open(root+'assets/js/main.js').read()+'</script>')
+h=h.replace('<script src="/assets/js/intro.js"></script>','<script>\n'+open(root+'assets/js/intro.js').read()+'</script>')
+h=h.replace('</title>','</title>\n  <meta name="claude:search" content="A minimalist product architect portfolio home page. A statement and contact details sit on the left; a column of project cover cards on the right drifts down on its own and stops with a caption when hovered. On phones the covers scroll sideways. Near-white ground, black Hanken Grotesk type.">',1)
+import os; os.makedirs('/home/claude/preview',exist_ok=True)
+open('/home/claude/preview/index.html','w').write(h)
+ff=''.join(f"@font-face{{font-family:'Hanken Grotesk';font-weight:{w};src:url('file:///home/claude/fonttest/node_modules/@fontsource/hanken-grotesk/files/hanken-grotesk-latin-{w}-normal.woff2')}}" for w in (400,500,700))
+open('/home/claude/preview/test.html','w').write(h.replace('<style>','<style>'+ff,1))

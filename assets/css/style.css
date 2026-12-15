@@ -188,9 +188,9 @@ a { color: inherit; text-decoration: none; }
 
   .lead {
     order: 1; position: static; width: auto; padding: 0;
-    font-size: calc(var(--m) * 23.1);
+    font-size: calc(var(--m) * 21.6);          /* 7 linii, wyjustowane */
     letter-spacing: .012em;
-    line-height: calc(var(--m) * 25);
+    line-height: calc(var(--m) * 23.5);
     text-align: justify; text-align-last: left;
     hyphens: manual;
   }
@@ -198,10 +198,10 @@ a { color: inherit; text-decoration: none; }
 
   .next { display: none !important; }
 
-  .work { order: 3; margin: calc(var(--m) * 40) calc(var(--m) * -10) 0; position: static; width: auto; overflow: hidden; touch-action: pan-y; -webkit-touch-callout: none; user-select: none; transform: none; }
+  .work { order: 3; margin: calc(var(--m) * 20) calc(var(--m) * -10) 0; position: static; width: auto; overflow: hidden; touch-action: pan-y; -webkit-touch-callout: none; user-select: none; transform: none; }
   .work__list { flex-direction: row; gap: calc(var(--m) * 20); width: auto; padding: 0 0 0 calc(var(--m) * 10); align-items: flex-start; will-change: transform; }
   .card { flex: none; width: calc(var(--m) * 373); }
-  .card__media { height: auto; aspect-ratio: 373 / 404; }
+  .card__media { height: auto; aspect-ratio: 373 / 372; }   /* niższa karta: kontakt mieści się nad paskiem Safari */
   .card__ph { font-size: 16px; }
   .card__cap, .card.is-active .card__cap {
     height: calc(var(--m) * 48); margin-top: calc(var(--m) * 10);     /* miejsce zarezerwowane: nic nie skacze */
@@ -213,8 +213,8 @@ a { color: inherit; text-decoration: none; }
   .card__go { color: var(--muted); }
 
   .contact {
-    order: 4; position: static; margin-top: auto; padding: calc(var(--m) * 40) 0 0;
-    font-size: calc(var(--m) * 20); line-height: calc(var(--m) * 30); gap: 0;
+    order: 4; position: static; margin-top: 0; padding: calc(var(--m) * 16) 0 0;
+    font-size: calc(var(--m) * 20); line-height: calc(var(--m) * 24); gap: 0;
   }
 }
 

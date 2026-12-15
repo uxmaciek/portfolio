@@ -31,10 +31,10 @@ window.PROJECTS = [
   { title: "Puls Biznesu Konferencje", role: "Web Design, UI&UX Design", url: "https://www.pb.pl/konferencje/",
     poster: "covers/pb-konferencje.webp", m: "covers/pb-konferencje-m",
     video: { mp4: "covers/pb-konferencje.mp4", av1: "covers/pb-konferencje-av1.mp4" } },
-  { title: "CareTailor", role: "Web Design, UI&UX Design", url: "https://www.caretailor.co.uk/",
+  { title: "Care Tailor", role: "SaaS App Design", url: "https://www.caretailor.co.uk/",
     poster: "covers/caretailor.webp", m: "covers/caretailor-m",
     video: { mp4: "covers/caretailor.mp4", av1: "covers/caretailor-av1.mp4" } },
-  { title: "NurseTy", role: "Web Design, UI&UX Design", url: "https://nursety.com/",
+  { title: "NurseTy", role: "Web App Design", url: "https://nursety.com/",
     poster: "covers/nursety.webp", m: "covers/nursety-m",
     video: { mp4: "covers/nursety.mp4", av1: "covers/nursety-av1.mp4" } },
 ];
